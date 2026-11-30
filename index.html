@@ -70,7 +70,7 @@ details h2{font-size:22px}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:18px}
 .row .sec{background:var(--line)}
 @media(max-width:600px){.day{grid-template-columns:minmax(0,1fr)}.prog span{white-space:nowrap}.dl{grid-column:1/-1;display:flex;gap:10px;align-items:baseline}.dl b{font-size:26px}.need{columns:1}}
-</style></head><body><div id="app"></div><script id="state" type="application/json">{"who":"","weekStart":"2026-11-30","updated":0,"fav":{},"dishes":{"c":["Mini pancakes","Pancakes","Bagel","Bread with jam","Croissant","Naan","French toast","Oatmeal","Pork bun","Custard bun","Corn on the cob"],"p":["Scrambled eggs","Egg crepe","Boiled egg","Bacon","Milk","Yogurt","Cheese slice","Shredded cheese","Cheese stick"],"f":["Raspberries","Blueberries","Apple","Kiwi","Tangerine","Pear"],"d":["Burger King","McDonald's","Panera Bread","Chick-fil-A","Seaweed cheese rice","Meatball pasta","Chicken soup rice + salmon","Chicken soup rice + braised fish","Salmon pasta","Salmon rice","Egg fried rice","Soup dumplings"]},"plan":[{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]}],"history":[],"kids":["安","本"],"v":4,"dinnerFirst":0,"to":["Burger King","McDonald's","Panera Bread","Chick-fil-A"]}</script><script id="main">
+</style></head><body><div id="app"></div><script id="state" type="application/json">{"who":"","weekStart":"2026-11-30","updated":0,"fav":{},"dishes":{"c":["Mini pancakes","Pancakes","Bagel","Bread with jam","Croissant","Naan","French toast","Oatmeal","Pork bun","Custard bun","Corn on the cob"],"p":["Scrambled eggs","Egg crepe","Boiled egg","Bacon","Milk","Yogurt","Cheese slice","Shredded cheese","Cheese stick"],"f":["Raspberries","Blueberries","Apple","Kiwi","Tangerine","Pear"],"d":["Burger King","McDonald's","Panera Bread","Chick-fil-A","Seaweed cheese rice","Meatball pasta","Chicken soup rice + salmon","Chicken soup rice + braised fish","Salmon pasta","Salmon rice","Egg fried rice","Soup dumplings"]},"plan":[{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]}],"history":[],"kids":["安","本"],"v":5,"dinnerFirst":0,"to":["Burger King","McDonald's","Panera Bread","Chick-fil-A","Soup dumplings"]}</script><script id="main">
 {
 const $=s=>document.querySelector(s), app=$('#app');
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -84,6 +84,7 @@ if(S.v<3){const M={"mini pancake": "迷你松饼", "pancake": "松饼", "bagel":
   [S.plan,...(S.history||[]).map(h=>h.plan)].forEach(pl=>pl.forEach(p=>{p.d=p.d.map(r);for(const w in p.b)for(const c of ['c','p','f'])p.b[w][c]=r(p.b[w][c])}));S.v=3}
 if(S.v<4){const M={"迷你松饼": "Mini pancakes", "松饼": "Pancakes", "贝果": "Bagel", "面包抹果酱": "Bread with jam", "牛角包": "Croissant", "馕": "Naan", "法式吐司": "French toast", "燕麦粥": "Oatmeal", "肉包": "Pork bun", "奶黄包": "Custard bun", "煮玉米": "Corn on the cob", "炒鸡蛋": "Scrambled eggs", "鸡蛋皮": "Egg crepe", "煮鸡蛋": "Boiled egg", "培根": "Bacon", "牛奶": "Milk", "酸奶": "Yogurt", "芝士片": "Cheese slice", "芝士丝": "Shredded cheese", "芝士棒": "Cheese stick", "树莓": "Raspberries", "蓝莓": "Blueberries", "苹果": "Apple", "猕猴桃": "Kiwi", "橘子": "Tangerine", "梨": "Pear", "汉堡王": "Burger King", "麦当劳": "McDonald's", "潘娜拉面包": "Panera Bread", "福来鸡": "Chick-fil-A", "海苔芝士饭": "Seaweed cheese rice", "肉丸意面": "Meatball pasta", "鸡汤米饭 + 三文鱼": "Chicken soup rice + salmon", "鸡汤米饭 + 红烧鱼": "Chicken soup rice + braised fish", "三文鱼意面": "Salmon pasta", "三文鱼饭": "Salmon rice", "鸡蛋炒饭": "Egg fried rice", "小笼包": "Soup dumplings"},r=n=>M[n]||n,u=a=>[...new Set(a.map(r))];for(const k in S.dishes)S.dishes[k]=u(S.dishes[k]);S.fav={};S.to=["Burger King", "McDonald's", "Panera Bread", "Chick-fil-A"];
   [S.plan,...(S.history||[]).map(h=>h.plan)].forEach(pl=>pl.forEach(p=>{p.d=p.d.map(r);for(const w in p.b)for(const c of ['c','p','f'])p.b[w][c]=r(p.b[w][c])}));S.v=4}
+if(S.v<5){S.to=S.to||[];if(!S.to.includes('Soup dumplings'))S.to.push('Soup dumplings');S.v=5}
 const KIDS=S.kids||['安','本'];
 const DN=7, dkid=i=>i<DN?KIDS[(i+(S.dinnerFirst||0))%KIDS.length]:null;
 const emptyDay=()=>({b:Object.fromEntries(KIDS.map(k=>[k,{c:'',p:'',f:''}])),d:[]});
@@ -92,7 +93,7 @@ const iso=t=>t.toISOString().slice(0,10);
 const add=(s,n)=>{const t=D(s);t.setUTCDate(t.getUTCDate()+n);return iso(t)};
 const md=s=>{const t=D(s);return (t.getUTCMonth()+1)+'/'+t.getUTCDate()};
 const nw=new Date(), today=iso(new Date(Date.UTC(nw.getFullYear(),nw.getMonth(),nw.getDate())));
-let pick=null, armed=false, armT, copyText='', st='', bakOpen=false;
+let pick=null, armed=null, armT, copyText='', st='', bakOpen=false;
 const bfast=o=>o?[o.c,o.p,o.f].filter(Boolean):[];
 const items=p=>[...KIDS.flatMap(k=>bfast(p.b&&p.b[k])),...p.d];
 const lastSet=()=>new Set((S.history[0]?S.history[0].plan:[]).flatMap(items));
@@ -105,7 +106,9 @@ const dslot=(i,p)=>i>=DN?'<div class="slot d off"><span class="lab">晚饭</span
 function render(){
   const ws=S.weekStart, we=add(ws,6), tI=Math.round((D(today)-D(ws))/864e5);
   const cnt={};S.plan.forEach(p=>items(p).forEach(n=>cnt[n]=(cnt[n]||0)+1));
-  const need=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+  const isTO=n=>(S.to||[]).includes(n);
+  const need=Object.entries(cnt).filter(([n])=>!isTO(n)).sort((a,b)=>b[1]-a[1]);
+  const toN=Object.entries(cnt).filter(([n])=>isTO(n)).reduce((a,[,c])=>a+c,0);
   const filled=S.plan.reduce((a,p,i)=>a+KIDS.filter(w=>bfast(p.b[w]).length===3).length+(i<DN&&p.d.length?1:0),0), total=7*KIDS.length+DN;
   const last=[...lastSet()];
   const lib=k=>`<div><h2>${k==='d'?'晚饭':'早饭 · '+NM[k]}（${S.dishes[k].length}）</h2><div class="chips lib">${S.dishes[k].map((n,j)=>`<span class="chip">${esc(n)}${fav(n)}<button data-act="del" data-k="${k}" data-j="${j}" aria-label="删掉${esc(n)}">×</button></span>`).join('')}</div>
@@ -113,11 +116,11 @@ function render(){
   let h=`<header class="band top"><div class="wrap"><h1>这周吃什么</h1>
   <div class="sub"><span>${md(ws)} – ${md(we)}</span><label>选菜人<input id="who" value="${esc(S.who)}" placeholder="写名字" maxlength="12"></label><span class="st" id="st">${esc(st)}</span></div>
   <div class="prog"><div><i style="width:${filled/total*100}%"></i></div><span>已选 ${filled} / ${total} 顿</span></div>
-  <div class="tools"><button data-act="fill">随机填空</button><button class="gh" data-act="copy">复制菜单</button><button class="${armed?'arm':'gh'}" data-act="next">${armed?'确定？再点一次':'开始下一周'}</button></div>
+  <div class="tools"><button data-act="fill">随机填空</button><button class="gh" data-act="copy">复制菜单</button><button class="${armed==='next'?'arm':'gh'}" data-act="next">${armed==='next'?'确定？再点一次':'开始下一周'}</button><button class="${armed==='clearall'?'arm':'gh'}" data-act="clearall">${armed==='clearall'?'确定清空？再点一次':'一键清空'}</button></div>
   ${copyText?`<textarea readonly aria-label="本周菜单文字">${esc(copyText)}</textarea>`:''}</div></header>
   <main class="band"><div class="wrap"><div class="board">${S.plan.map((p,i)=>`<div class="day${i===tI?' today':''}"><div class="dl"><b>${DAYS[i]}</b><span>${md(add(ws,i))}${i===tI?' · 今天':''}</span></div>${bslot(i,p)}${dslot(i,p)}</div>`).join('')}</div>
   <p class="tip">每周日：先点「开始下一周」，再一格一格点开选。早饭安和本各选各的：主食、蛋白质、水果各一样，三样都选了才算这顿选完。晚饭全家吃一样，安和本每天轮流选，每格写着今天轮到谁；下一周换另一个人先选。只想选几顿也行，剩下的点「随机填空」。</p>
-  <div class="cols"><section><h2>这周要准备</h2>${need.length?`<ul class="need">${need.map(([n,c])=>`<li><span>${esc(n)}</span><em>${c} 次</em></li>`).join('')}</ul>`:'<p class="tip">还没选菜。</p>'}</section>
+  <div class="cols"><section><h2>这周要准备</h2>${need.length?`<ul class="need">${need.map(([n,c])=>`<li><span>${esc(n)}</span><em>${c} 次</em></li>`).join('')}</ul>`:'<p class="tip">还没选要在家做的菜。</p>'}${toN?`<p class="tip">另外有 ${toN} 顿 take out，不用准备。</p>`:''}</section>
   <section><h2>上周吃过</h2>${last.length?`<div class="chips">${last.map(n=>`<span class="chip">${esc(n)}</span>`).join('')}</div><p class="tip">选的时候这些会标「上周有」，随机填空会尽量避开。</p>`:'<p class="tip">点过「开始下一周」之后，这里会显示上一周的菜。</p>'}</section></div>
   <details${bakOpen?' open':''}><summary>家里会做的菜</summary><div class="cols" style="margin-top:12px">${['c','p','f','d'].map(lib).join('')}</div>
   <h2 style="margin-top:28px">备份</h2><p class="tip">菜单只存在这台设备的浏览器里。偶尔点「复制备份」，把那段文字发给自己存着；换设备或数据没了，贴回来点「恢复」。</p>
@@ -155,8 +158,10 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if
   if(a==='del'){S.dishes[b.dataset.k].splice(+b.dataset.j,1);save();render();const d=$('details');if(d)d.open=true;return}
   if(a==='copy'){const ws=S.weekStart;const t=`这周菜单 ${md(ws)}–${md(add(ws,6))}${S.who?'（'+S.who+' 选）':''}\n`+S.plan.map((p,i)=>`${DAYS[i]}  ${KIDS.map(w=>w+'：'+(bfast(p.b[w]).join(' + ')||'—')).join('  ')}${i<DN?'  晚（'+dkid(i)+'选）：'+(p.d.map(n=>n+((S.to||[]).includes(n)?' (take out)':'')).join('、')||'—'):''}`).join('\n');
     try{await navigator.clipboard.writeText(t);copyText='';setSt('已复制，可以发到家庭群')}catch(err){copyText=t;render()}return}
-  if(a==='next'){if(!armed){armed=true;render();clearTimeout(armT);armT=setTimeout(()=>{armed=false;render()},4000);return}
-    armed=false;clearTimeout(armT);S.history.unshift({weekStart:S.weekStart,plan:S.plan});S.history=S.history.slice(0,8);S.dinnerFirst=((S.dinnerFirst||0)+1)%KIDS.length;
+  if(a==='next'||a==='clearall'){if(armed!==a){armed=a;render();clearTimeout(armT);armT=setTimeout(()=>{armed=null;render()},4000);return}
+    armed=null;clearTimeout(armT);
+    if(a==='clearall'){S.plan=DAYS.map(emptyDay);copyText='';save();render();setSt('这周已清空');return}
+    S.history.unshift({weekStart:S.weekStart,plan:S.plan});S.history=S.history.slice(0,8);S.dinnerFirst=((S.dinnerFirst||0)+1)%KIDS.length;
     S.weekStart=add(S.weekStart,7);S.plan=DAYS.map(emptyDay);copyText='';save();render();scrollTo(0,0)}
 });
 app.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.k,n=f.n.value.trim();if(!n)return;
