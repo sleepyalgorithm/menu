@@ -104,7 +104,7 @@ table.wk{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;ta
 .lib .chip .tgl.on,.tgl.on{background:var(--tom);color:#fff;box-shadow:none;opacity:1}
 .chk{display:flex;align-items:center;gap:6px;font-size:15px;white-space:nowrap;cursor:pointer}
 .add .chk input{flex:none;min-height:0;width:20px;height:20px;padding:0;accent-color:var(--tom)}
-</style></head><body><div id="app"></div><script id="state" type="application/json">{"who":"","updated":0,"fav":{},"dishes":{"c":["Mini pancakes","Pancakes","Bagel","Bread with jam","Croissant","Naan","French toast","Oatmeal","Pork bun","Custard bun","Corn on the cob"],"p":["Scrambled eggs","Egg crepe","Boiled egg","Bacon","Milk","Yogurt","Cheese slice","Shredded cheese","Cheese stick"],"f":["Raspberries","Blueberries","Apple","Kiwi","Tangerine","Pear"],"d":["Burger King","McDonald's","Panera Bread","Chick-fil-A","Seaweed cheese rice","Meatball pasta","Chicken soup rice + salmon","Chicken soup rice + braised fish","Salmon pasta","Salmon rice","Egg fried rice","Soup dumplings + egg fried rice","Burger Bro cheeseburger + milkshake","Smashburger burger + milkshake","Panda Express orange chicken + broccoli beef + fortune cookies"]},"kids":["安","本"],"to":["Burger King","McDonald's","Panera Bread","Chick-fil-A","Soup dumplings + egg fried rice","Burger Bro cheeseburger + milkshake","Smashburger burger + milkshake","Panda Express orange chicken + broccoli beef + fortune cookies"],"v":7,"weeks":{},"anchor":"2026-11-30","anchorFirst":0}</script><script id="main">
+</style></head><body><div id="app"></div><script id="state" type="application/json">{"who":"","updated":0,"fav":{},"dishes":{"c":["Mini pancakes","Pancakes","Bagel","Bread with jam","Croissant","Naan","French toast","Oatmeal","Pork bun","Custard bun","Corn on the cob"],"p":["Scrambled eggs","Egg crepe","Boiled egg","Bacon","Milk","Yogurt","Cheese slice","Shredded cheese","Cheese stick"],"f":["Raspberries","Blueberries","Apple","Kiwi","Tangerine","Pear"],"d":["Burger King","McDonald's","Panera Bread","Chick-fil-A","Seaweed cheese rice","Meatball pasta","Chicken soup rice + salmon","Chicken soup rice + braised fish","Soup dumplings + egg fried rice","Burger Bro cheeseburger + milkshake","Smashburger burger + milkshake","Panda Express orange chicken + broccoli beef + fortune cookies","Salmon + white rice","Salmon + egg fried rice","Salmon + pasta"]},"kids":["安","本"],"to":["Burger King","McDonald's","Panera Bread","Chick-fil-A","Soup dumplings + egg fried rice","Burger Bro cheeseburger + milkshake","Smashburger burger + milkshake","Panda Express orange chicken + broccoli beef + fortune cookies"],"v":7,"weeks":{},"anchor":"2026-11-30","anchorFirst":0}</script><script id="main">
 {
 const $=s=>document.querySelector(s), app=$('#app');
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -164,7 +164,7 @@ function render(){
   const dinRow=`<tr class="kr"><th colspan="8"><span class="stk">晚饭 <small>全家吃一样，轮流选</small></span></th></tr><tr class="gd"><th class="rh">晚饭</th>${P.map((p,i)=>{const k=dkid(ws,i);return `<td class="${i===tI?'td':''}">${cell(i,p.d.length?p.d.map(n=>esc(n)+fav(n)).join(''):'',`data-k="d" aria-label="${DAYS[i]} 晚饭"`,`<small class="who k${KIDS.indexOf(k)%2}">${esc(k)}选</small>`)}</td>`}).join('')}</tr>`;
   let h=`<header class="band top"><div class="wrap"><h1>${title}</h1>
   <div class="nav"><button data-act="prev" aria-label="上一周">‹ 上一周</button><span class="rng">${md(ws)} – ${md(we)}<small>${tag}</small></span><button data-act="nextw" aria-label="下一周">下一周 ›</button>${rel!==0?'<button class="now" data-act="now">回到本周</button>':''}</div>
-  <div class="sub"><label>选菜人<input id="who" value="${esc(S.who||'')}" placeholder="写名字" maxlength="12"></label><span class="st" id="st">${esc(st)}</span></div>
+  <div class="sub"><span class="st" id="st">${esc(st)}</span></div>
   <div class="prog"><div><i style="width:${filled/total*100}%"></i></div><span>已选 ${filled} / ${total} 顿</span></div>
   <div class="tools"><button data-act="fill">随机填空</button><button class="gh" data-act="copy">复制菜单</button><button class="${armed==='clearall'?'arm':'gh'}" data-act="clearall">${armed==='clearall'?'确定清空？再点一次':'一键清空'}</button></div>
   ${copyText?`<textarea readonly aria-label="菜单文字">${esc(copyText)}</textarea>`:''}</div></header>
@@ -212,7 +212,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if
   if(a==='restore'){try{const N=JSON.parse($('#bakin').value);if(!N.dishes||!(N.weeks||N.plan))throw 0;localStorage.setItem(KEY,JSON.stringify(N));location.reload()}catch(err){setSt('这段文字不是备份，没恢复')}return}
   if(a==='tgto'){const n=b.dataset.n;S.to=S.to||[];const x=S.to.indexOf(n);x<0?S.to.push(n):S.to.splice(x,1);save();render();const d=$('details');if(d)d.open=true;return}
   if(a==='del'){const gone=S.dishes[b.dataset.k][+b.dataset.j];if(b.dataset.k==='d'&&S.to)S.to=S.to.filter(x=>x!==gone);S.dishes[b.dataset.k].splice(+b.dataset.j,1);save();render();const d=$('details');if(d)d.open=true;return}
-  if(a==='copy'){const ws=view,P=plan(ws);const t=`菜单 ${md(ws)}–${md(add(ws,6))}${S.who?'（'+S.who+' 选）':''}\n`+P.map((p,i)=>`${DAYS[i]}  ${KIDS.map(w=>w+'：'+(bfast(p.b[w]).join(' + ')||'—')).join('  ')}  晚（${dkid(ws,i)}选）：${p.d.map(n=>n+(isTO(n)?' (take out)':'')).join('、')||'—'}`).join('\n');
+  if(a==='copy'){const ws=view,P=plan(ws);const t=`菜单 ${md(ws)}–${md(add(ws,6))}\n`+P.map((p,i)=>`${DAYS[i]}  ${KIDS.map(w=>w+'：'+(bfast(p.b[w]).join(' + ')||'—')).join('  ')}  晚（${dkid(ws,i)}选）：${p.d.map(n=>n+(isTO(n)?' (take out)':'')).join('、')||'—'}`).join('\n');
     try{await navigator.clipboard.writeText(t);copyText='';setSt('已复制，可以发到家庭群')}catch(err){copyText=t;render()}return}
   if(a==='clearall'){if(armed!==a){armed=a;render();clearTimeout(armT);armT=setTimeout(()=>{armed=null;render()},4000);return}
     armed=null;clearTimeout(armT);S.weeks[view]=DAYS.map(emptyDay);copyText='';save();render();setSt('这周已清空');return}
@@ -222,7 +222,6 @@ app.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.datase
   if(k==='d'&&f.to&&f.to.checked){S.to=S.to||[];if(!S.to.includes(n))S.to.push(n)}
   if(f.dataset.pick&&pick)W()[pick.i].d=[n];
   save();render();const d=$('details');if(d&&!f.dataset.pick)d.open=true;const inp=$(f.dataset.pick?'.sheet .add input':`form.add[data-k="${k}"]:not([data-pick]) input`);if(inp)inp.focus()});
-app.addEventListener('change',e=>{if(e.target.id==='who'){S.who=e.target.value;save()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pick)close();
   if(!pick&&e.target===document.body){if(e.key==='ArrowLeft')go(add(view,-7));if(e.key==='ArrowRight')go(add(view,7))}});
 render();
