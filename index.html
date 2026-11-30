@@ -43,7 +43,7 @@ textarea{width:100%;max-width:560px;margin-top:12px;font:15px/1.6 inherit;border
 .lab{width:100%;font-size:13px;color:var(--mut)}
 .empty{color:var(--mut)}
 .chip{display:inline-flex;align-items:center;gap:2px;padding:3px 12px;border-radius:999px;background:var(--card);white-space:nowrap}
-.fav{font-size:12px;color:var(--tom);margin-left:4px}
+.fav,.to{font-size:12px;color:var(--tom);margin-left:6px;font-weight:700}
 .tip{color:var(--mut);font-size:14px;margin:14px 0 0}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:36px}
 .need{list-style:none;margin:0;padding:0;columns:2;column-gap:20px}
@@ -65,12 +65,12 @@ details h2{font-size:22px}
 .sheet h2{margin-bottom:4px}
 .picks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
 .pick{min-height:44px;border-radius:999px;padding:0 16px;background:var(--line);font-size:17px}
-.pick.on{background:var(--tom);color:#fff}.pick.on .fav{color:#fff}
+.pick.on{background:var(--tom);color:#fff}.pick.on .fav,.pick.on .to{color:#fff}
 .pick small{font-size:12px;opacity:.75;margin-left:4px}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:18px}
 .row .sec{background:var(--line)}
 @media(max-width:600px){.day{grid-template-columns:minmax(0,1fr)}.prog span{white-space:nowrap}.dl{grid-column:1/-1;display:flex;gap:10px;align-items:baseline}.dl b{font-size:26px}.need{columns:1}}
-</style></head><body><div id="app"></div><script id="state" type="application/json">{"who":"","weekStart":"2026-11-30","updated":0,"fav":{},"dishes":{"c":["迷你松饼","松饼","贝果","面包抹果酱","牛角包","馕","法式吐司","燕麦粥","肉包","奶黄包","煮玉米"],"p":["炒鸡蛋","鸡蛋皮","煮鸡蛋","培根","牛奶","酸奶","芝士片","芝士丝","芝士棒"],"f":["树莓","蓝莓","苹果","猕猴桃","橘子","梨"],"d":["汉堡王","麦当劳","潘娜拉面包","福来鸡","海苔芝士饭","肉丸意面","鸡汤米饭 + 三文鱼","鸡汤米饭 + 红烧鱼","三文鱼意面","三文鱼饭","鸡蛋炒饭","小笼包"]},"plan":[{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]}],"history":[],"kids":["安","本"],"v":3,"dinnerFirst":0}</script><script id="main">
+</style></head><body><div id="app"></div><script id="state" type="application/json">{"who":"","weekStart":"2026-11-30","updated":0,"fav":{},"dishes":{"c":["Mini pancakes","Pancakes","Bagel","Bread with jam","Croissant","Naan","French toast","Oatmeal","Pork bun","Custard bun","Corn on the cob"],"p":["Scrambled eggs","Egg crepe","Boiled egg","Bacon","Milk","Yogurt","Cheese slice","Shredded cheese","Cheese stick"],"f":["Raspberries","Blueberries","Apple","Kiwi","Tangerine","Pear"],"d":["Burger King","McDonald's","Panera Bread","Chick-fil-A","Seaweed cheese rice","Meatball pasta","Chicken soup rice + salmon","Chicken soup rice + braised fish","Salmon pasta","Salmon rice","Egg fried rice","Soup dumplings"]},"plan":[{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]},{"b":{"安":{"c":"","p":"","f":""},"本":{"c":"","p":"","f":""}},"d":[]}],"history":[],"kids":["安","本"],"v":4,"dinnerFirst":0,"to":["Burger King","McDonald's","Panera Bread","Chick-fil-A"]}</script><script id="main">
 {
 const $=s=>document.querySelector(s), app=$('#app');
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -82,6 +82,8 @@ try{const L=JSON.parse(localStorage.getItem(KEY)||'null');if(L&&L.plan)S=L}catch
 S.fav=S.fav||{};if(!(S.v>=2)){const DF=JSON.parse($('#state').textContent);S.dishes.d=DF.dishes.d;S.plan.forEach(p=>p.d=p.d.filter(n=>S.dishes.d.includes(n)).slice(0,1));S.dinnerFirst=0;S.v=2}
 if(S.v<3){const M={"mini pancake": "迷你松饼", "pancake": "松饼", "bagel": "贝果", "bread with jam": "面包抹果酱", "croissant": "牛角包", "naan": "馕", "french toast": "法式吐司", "oatmeal": "燕麦粥", "scrambled eggs": "炒鸡蛋", "milk": "牛奶", "yogurt": "酸奶", "cheese": "芝士片", "shredded cheese": "芝士丝", "cheese stick": "芝士棒", "raspberry": "树莓", "blueberry": "蓝莓", "apple": "苹果", "kiwi": "猕猴桃", "tangerine": "橘子", "pear": "梨", "Burger King": "汉堡王", "McDonald's": "麦当劳", "Panera Bread": "潘娜拉面包", "Chick-fil-A": "福来鸡", "Seaweed Cheese Rice": "海苔芝士饭", "Meatball Pasta": "肉丸意面", "鸡汤米饭 + salmon": "鸡汤米饭 + 三文鱼", "salmon pasta": "三文鱼意面", "salmon rice": "三文鱼饭"},r=n=>M[n]||n,u=a=>[...new Set(a.map(r))];for(const k in S.dishes)S.dishes[k]=u(S.dishes[k]);const F={};for(const k in S.fav)F[r(k)]=S.fav[k];S.fav=F;
   [S.plan,...(S.history||[]).map(h=>h.plan)].forEach(pl=>pl.forEach(p=>{p.d=p.d.map(r);for(const w in p.b)for(const c of ['c','p','f'])p.b[w][c]=r(p.b[w][c])}));S.v=3}
+if(S.v<4){const M={"迷你松饼": "Mini pancakes", "松饼": "Pancakes", "贝果": "Bagel", "面包抹果酱": "Bread with jam", "牛角包": "Croissant", "馕": "Naan", "法式吐司": "French toast", "燕麦粥": "Oatmeal", "肉包": "Pork bun", "奶黄包": "Custard bun", "煮玉米": "Corn on the cob", "炒鸡蛋": "Scrambled eggs", "鸡蛋皮": "Egg crepe", "煮鸡蛋": "Boiled egg", "培根": "Bacon", "牛奶": "Milk", "酸奶": "Yogurt", "芝士片": "Cheese slice", "芝士丝": "Shredded cheese", "芝士棒": "Cheese stick", "树莓": "Raspberries", "蓝莓": "Blueberries", "苹果": "Apple", "猕猴桃": "Kiwi", "橘子": "Tangerine", "梨": "Pear", "汉堡王": "Burger King", "麦当劳": "McDonald's", "潘娜拉面包": "Panera Bread", "福来鸡": "Chick-fil-A", "海苔芝士饭": "Seaweed cheese rice", "肉丸意面": "Meatball pasta", "鸡汤米饭 + 三文鱼": "Chicken soup rice + salmon", "鸡汤米饭 + 红烧鱼": "Chicken soup rice + braised fish", "三文鱼意面": "Salmon pasta", "三文鱼饭": "Salmon rice", "鸡蛋炒饭": "Egg fried rice", "小笼包": "Soup dumplings"},r=n=>M[n]||n,u=a=>[...new Set(a.map(r))];for(const k in S.dishes)S.dishes[k]=u(S.dishes[k]);S.fav={};S.to=["Burger King", "McDonald's", "Panera Bread", "Chick-fil-A"];
+  [S.plan,...(S.history||[]).map(h=>h.plan)].forEach(pl=>pl.forEach(p=>{p.d=p.d.map(r);for(const w in p.b)for(const c of ['c','p','f'])p.b[w][c]=r(p.b[w][c])}));S.v=4}
 const KIDS=S.kids||['安','本'];
 const DN=7, dkid=i=>i<DN?KIDS[(i+(S.dinnerFirst||0))%KIDS.length]:null;
 const emptyDay=()=>({b:Object.fromEntries(KIDS.map(k=>[k,{c:'',p:'',f:''}])),d:[]});
@@ -94,12 +96,12 @@ let pick=null, armed=false, armT, copyText='', st='', bakOpen=false;
 const bfast=o=>o?[o.c,o.p,o.f].filter(Boolean):[];
 const items=p=>[...KIDS.flatMap(k=>bfast(p.b&&p.b[k])),...p.d];
 const lastSet=()=>new Set((S.history[0]?S.history[0].plan:[]).flatMap(items));
-const fav=()=>'';
+const fav=n=>(S.to||[]).includes(n)?'<small class="to">take out</small>':'';
 const setSt=t=>{st=t;const e=$('#st');if(e)e.textContent=t};
 function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));setSt('已保存')}catch(e){setSt('这台设备存不了，记得复制菜单')}}
 function pub(){}
 const bslot=(i,p)=>`<div class="slot b"><span class="lab">早饭</span>${KIDS.map(w=>{const B=p.b[w];return `<button class="kid" data-act="open" data-i="${i}" data-k="b" data-w="${esc(w)}"><b>${esc(w)}</b>${bfast(B).length?BK.map(([c])=>B[c]?`<span>${esc(B[c])}</span>`:'<span class="empty">？</span>').join('<i>·</i>'):'<span class="empty">＋ 选早饭</span>'}</button>`}).join('')}</div>`;
-const dslot=(i,p)=>i>=DN?'<div class="slot d off"><span class="lab">晚饭</span><span class="empty">周末不用选</span></div>':`<button class="slot d" data-act="open" data-i="${i}" data-k="d"><span class="lab">晚饭 · <b class="who">${esc(dkid(i))}</b>来选</span>${p.d.length?p.d.map(n=>`<span class="chip">${esc(n)}</span>`).join(''):`<span class="empty">＋ ${esc(dkid(i))}，今晚吃什么？</span>`}</button>`;
+const dslot=(i,p)=>i>=DN?'<div class="slot d off"><span class="lab">晚饭</span><span class="empty">周末不用选</span></div>':`<button class="slot d" data-act="open" data-i="${i}" data-k="d"><span class="lab">晚饭 · <b class="who">${esc(dkid(i))}</b>来选</span>${p.d.length?p.d.map(n=>`<span class="chip">${esc(n)}${fav(n)}</span>`).join(''):`<span class="empty">＋ ${esc(dkid(i))}，今晚吃什么？</span>`}</button>`;
 function render(){
   const ws=S.weekStart, we=add(ws,6), tI=Math.round((D(today)-D(ws))/864e5);
   const cnt={};S.plan.forEach(p=>items(p).forEach(n=>cnt[n]=(cnt[n]||0)+1));
@@ -151,7 +153,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if
   if(a==='bakopen'){bakOpen=!bakOpen;render();const d=$('details');if(d)d.open=true;return}
   if(a==='restore'){try{const N=JSON.parse($('#bakin').value);if(!N.plan||!N.dishes)throw 0;S=N;S.fav=S.fav||{};bakOpen=false;save();render();setSt('已恢复')}catch(err){setSt('这段文字不是备份，没恢复')}return}
   if(a==='del'){S.dishes[b.dataset.k].splice(+b.dataset.j,1);save();render();const d=$('details');if(d)d.open=true;return}
-  if(a==='copy'){const ws=S.weekStart;const t=`这周菜单 ${md(ws)}–${md(add(ws,6))}${S.who?'（'+S.who+' 选）':''}\n`+S.plan.map((p,i)=>`${DAYS[i]}  ${KIDS.map(w=>w+'：'+(bfast(p.b[w]).join(' + ')||'—')).join('  ')}${i<DN?'  晚（'+dkid(i)+'选）：'+(p.d.join('、')||'—'):''}`).join('\n');
+  if(a==='copy'){const ws=S.weekStart;const t=`这周菜单 ${md(ws)}–${md(add(ws,6))}${S.who?'（'+S.who+' 选）':''}\n`+S.plan.map((p,i)=>`${DAYS[i]}  ${KIDS.map(w=>w+'：'+(bfast(p.b[w]).join(' + ')||'—')).join('  ')}${i<DN?'  晚（'+dkid(i)+'选）：'+(p.d.map(n=>n+((S.to||[]).includes(n)?' (take out)':'')).join('、')||'—'):''}`).join('\n');
     try{await navigator.clipboard.writeText(t);copyText='';setSt('已复制，可以发到家庭群')}catch(err){copyText=t;render()}return}
   if(a==='next'){if(!armed){armed=true;render();clearTimeout(armT);armT=setTimeout(()=>{armed=false;render()},4000);return}
     armed=false;clearTimeout(armT);S.history.unshift({weekStart:S.weekStart,plan:S.plan});S.history=S.history.slice(0,8);S.dinnerFirst=((S.dinnerFirst||0)+1)%KIDS.length;
