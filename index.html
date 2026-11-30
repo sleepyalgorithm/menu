@@ -98,6 +98,12 @@ table.wk{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;ta
 .cell .to{margin:0;display:block}
 .wk tbody tr:last-child th,.wk tbody tr:last-child td{border-bottom:0}
 @media(max-width:600px){table.wk{min-width:660px}.wk col.rhc{width:64px}.wk th.rh{padding:6px 8px;font-size:13px}.cell{font-size:13px;min-height:50px}.wk thead th b{font-size:18px}}
+.lib .chip{white-space:normal}
+.tgl{font-size:12px;min-height:28px;padding:0 8px;border-radius:999px;margin-left:6px;box-shadow:inset 0 0 0 1.5px var(--mut);color:var(--mut);font-weight:700;opacity:.7}
+.lib .chip .tgl{min-height:28px;padding:0 8px;font-size:12px;color:var(--mut)}
+.lib .chip .tgl.on,.tgl.on{background:var(--tom);color:#fff;box-shadow:none;opacity:1}
+.chk{display:flex;align-items:center;gap:6px;font-size:15px;white-space:nowrap;cursor:pointer}
+.add .chk input{flex:none;min-height:0;width:20px;height:20px;padding:0;accent-color:var(--tom)}
 </style></head><body><div id="app"></div><script id="state" type="application/json">{"who":"","updated":0,"fav":{},"dishes":{"c":["Mini pancakes","Pancakes","Bagel","Bread with jam","Croissant","Naan","French toast","Oatmeal","Pork bun","Custard bun","Corn on the cob"],"p":["Scrambled eggs","Egg crepe","Boiled egg","Bacon","Milk","Yogurt","Cheese slice","Shredded cheese","Cheese stick"],"f":["Raspberries","Blueberries","Apple","Kiwi","Tangerine","Pear"],"d":["Burger King","McDonald's","Panera Bread","Chick-fil-A","Seaweed cheese rice","Meatball pasta","Chicken soup rice + salmon","Chicken soup rice + braised fish","Salmon pasta","Salmon rice","Egg fried rice","Soup dumplings + egg fried rice","Burger Bro cheeseburger + milkshake","Smashburger burger + milkshake","Panda Express orange chicken + broccoli beef + fortune cookies"]},"kids":["安","本"],"to":["Burger King","McDonald's","Panera Bread","Chick-fil-A","Soup dumplings + egg fried rice","Burger Bro cheeseburger + milkshake","Smashburger burger + milkshake","Panda Express orange chicken + broccoli beef + fortune cookies"],"v":7,"weeks":{},"anchor":"2026-11-30","anchorFirst":0}</script><script id="main">
 {
 const $=s=>document.querySelector(s), app=$('#app');
@@ -149,8 +155,9 @@ function render(){
   const last=[...lastSet()];
   const rel=wkDiff(CUR,ws), title=rel===0?'这周吃什么':rel===1?'下周吃什么':rel<0?'那周吃了什么':'那周吃什么';
   const tag=rel===0?'本周':rel===1?'下周':rel===-1?'上周':rel<0?(-rel)+' 周前':rel+' 周后';
-  const lib=k=>`<div><h2>${k==='d'?'晚饭':'早饭 · '+NM[k]}（${S.dishes[k].length}）</h2><div class="chips lib">${S.dishes[k].map((n,j)=>`<span class="chip">${esc(n)}${fav(n)}<button data-act="del" data-k="${k}" data-j="${j}" aria-label="删掉${esc(n)}">×</button></span>`).join('')}</div>
-    <form class="add" data-k="${k}"><input name="n" maxlength="24" placeholder="加一样${NM[k]}" aria-label="加一样${NM[k]}"><button>加</button></form></div>`;
+  const lib=k=>`<div><h2>${k==='d'?'晚饭':'早饭 · '+NM[k]}（${S.dishes[k].length}）</h2><div class="chips lib">${S.dishes[k].map((n,j)=>`<span class="chip">${esc(n)}${k==='d'?`<button class="tgl${isTO(n)?' on':''}" data-act="tgto" data-n="${esc(n)}" aria-pressed="${isTO(n)}" aria-label="${esc(n)} 是不是 take out">take out</button>`:''}<button data-act="del" data-k="${k}" data-j="${j}" aria-label="删掉${esc(n)}">×</button></span>`).join('')}</div>
+    ${k==='d'?'<p class="tip">点菜名旁边的「take out」可以标成外卖，再点一下取消。</p>':''}
+    <form class="add" data-k="${k}"><input name="n" maxlength="80" placeholder="加一样${NM[k]}" aria-label="加一样${NM[k]}">${k==='d'?'<label class="chk"><input type="checkbox" name="to">take out</label>':''}<button>加</button></form></div>`;
   const head=`<tr><th class="rh corner"></th>${DAYS.map((d,i)=>`<th class="${i===tI?'td':''}"><b>${d}</b><span>${md(add(ws,i))}${i===tI?' 今天':''}</span></th>`).join('')}</tr>`;
   const kidRows=KIDS.map((w,g)=>`<tr class="kr"><th colspan="8"><span class="stk"><b class="k${g%2}">${esc(w)}</b>的早饭</span></th></tr>`+
     BK.map(([c,l])=>`<tr class="g${g%2}"><th class="rh">${l}</th>${P.map((p,i)=>`<td class="${i===tI?'td':''}">${cell(i,p.b[w][c]?esc(p.b[w][c]):'',`data-k="b" data-w="${esc(w)}" aria-label="${DAYS[i]} ${esc(w)} ${l}"`)}</td>`).join('')}</tr>`).join('')).join('');
@@ -174,7 +181,7 @@ function render(){
     const btn=(n,on,c)=>`<button class="pick${on?' on':''}" data-act="tog" data-c="${c}" data-n="${esc(n)}" aria-pressed="${on}">${esc(n)}${fav(n)}${ls.has(n)?'<small>上周有</small>':''}</button>`;
     const body=k==='b'
       ?BK.map(([c,l])=>`<h3>${l}</h3><div class="picks">${S.dishes[c].map(n=>btn(n,B[c]===n,c)).join('')||'<span class="tip">还没有，在下面菜单里加。</span>'}</div>`).join('')
-      :`<div class="picks">${S.dishes.d.map(n=>btn(n,p.d.includes(n),'d')).join('')||'<span class="tip">还没有菜，在下面加一道。</span>'}</div><form class="add" data-k="d" data-pick="1"><input name="n" maxlength="24" placeholder="没有想吃的？加一道" aria-label="加一道新菜"><button>加</button></form>`;
+      :`<div class="picks">${S.dishes.d.map(n=>btn(n,p.d.includes(n),'d')).join('')||'<span class="tip">还没有菜，在下面加一道。</span>'}</div><form class="add" data-k="d" data-pick="1"><input name="n" maxlength="80" placeholder="没有想吃的？加一道" aria-label="加一道新菜"><label class="chk"><input type="checkbox" name="to">take out</label><button>加</button></form>`;
     const ttl=`${DAYS[i]} ${md(add(ws,i))} · ${k==='b'?esc(w)+'的早饭':'晚饭（'+esc(dk)+'来选）'}`;
     h+=`<div class="ov" data-act="close"></div><div class="sheet" role="dialog" aria-modal="true" aria-label="${ttl}">
     <h2>${ttl}</h2><span class="tip">${k==='b'?'每一排选一样，再点一下取消':'全家吃一样，选一个，再点一下取消'}</span>${body}
@@ -203,7 +210,8 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if
   if(a==='bak'){const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);setSt('备份已复制')}catch(err){bakOpen=true;render();const x=$('#bakin');if(x){x.value=t;x.select()}}return}
   if(a==='bakopen'){bakOpen=!bakOpen;render();const d=$('details');if(d)d.open=true;return}
   if(a==='restore'){try{const N=JSON.parse($('#bakin').value);if(!N.dishes||!(N.weeks||N.plan))throw 0;localStorage.setItem(KEY,JSON.stringify(N));location.reload()}catch(err){setSt('这段文字不是备份，没恢复')}return}
-  if(a==='del'){S.dishes[b.dataset.k].splice(+b.dataset.j,1);save();render();const d=$('details');if(d)d.open=true;return}
+  if(a==='tgto'){const n=b.dataset.n;S.to=S.to||[];const x=S.to.indexOf(n);x<0?S.to.push(n):S.to.splice(x,1);save();render();const d=$('details');if(d)d.open=true;return}
+  if(a==='del'){const gone=S.dishes[b.dataset.k][+b.dataset.j];if(b.dataset.k==='d'&&S.to)S.to=S.to.filter(x=>x!==gone);S.dishes[b.dataset.k].splice(+b.dataset.j,1);save();render();const d=$('details');if(d)d.open=true;return}
   if(a==='copy'){const ws=view,P=plan(ws);const t=`菜单 ${md(ws)}–${md(add(ws,6))}${S.who?'（'+S.who+' 选）':''}\n`+P.map((p,i)=>`${DAYS[i]}  ${KIDS.map(w=>w+'：'+(bfast(p.b[w]).join(' + ')||'—')).join('  ')}  晚（${dkid(ws,i)}选）：${p.d.map(n=>n+(isTO(n)?' (take out)':'')).join('、')||'—'}`).join('\n');
     try{await navigator.clipboard.writeText(t);copyText='';setSt('已复制，可以发到家庭群')}catch(err){copyText=t;render()}return}
   if(a==='clearall'){if(armed!==a){armed=a;render();clearTimeout(armT);armT=setTimeout(()=>{armed=null;render()},4000);return}
@@ -211,6 +219,7 @@ app.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if
 });
 app.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.k,n=f.n.value.trim();if(!n)return;
   if(!S.dishes[k].includes(n))S.dishes[k].push(n);
+  if(k==='d'&&f.to&&f.to.checked){S.to=S.to||[];if(!S.to.includes(n))S.to.push(n)}
   if(f.dataset.pick&&pick)W()[pick.i].d=[n];
   save();render();const d=$('details');if(d&&!f.dataset.pick)d.open=true;const inp=$(f.dataset.pick?'.sheet .add input':`form.add[data-k="${k}"]:not([data-pick]) input`);if(inp)inp.focus()});
 app.addEventListener('change',e=>{if(e.target.id==='who'){S.who=e.target.value;save()}});
